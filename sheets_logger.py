@@ -3,10 +3,6 @@ import gspread
 from google.oauth2.credentials import Credentials
 
 TOKEN_URI = "https://oauth2.googleapis.com/token"
-SCOPES = [
-    "https://www.googleapis.com/auth/spreadsheets",
-    "https://www.googleapis.com/auth/drive",
-]
 
 
 class GammaSheetsLogger:
@@ -25,7 +21,6 @@ class GammaSheetsLogger:
             token_uri=TOKEN_URI,
             client_id=client_id,
             client_secret=client_secret,
-            scopes=SCOPES,
         )
         client = gspread.authorize(creds)
         self.sheet = client.open_by_key(sheet_id).worksheet("Alert_Log")
